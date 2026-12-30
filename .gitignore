@@ -1,18 +1,18 @@
-# Astro build output & cache
-dist/
-.astro/
-
 # Dependencies
 node_modules/
 
-# Logs
+# Next.js build & static export
+.next/
+out/
+next-env.d.ts
+
+# Logs & OS
 npm-debug.log*
+.DS_Store
+Thumbs.db
+*.tsbuildinfo
 
 # Environment
 .env
 .env.*
 !.env.example
-
-# OS / Editor
-.DS_Store
-Thumbs.db
