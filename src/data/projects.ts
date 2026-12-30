@@ -16,9 +16,9 @@ export const HERO_CONTENT: HeroContent = {
   status: "Disponible para consultoría, proyectos digitales y roles SOC / AppSec",
   location: "Concepción, Chile · Remoto (LATAM / Global · UTC-3)",
   headline: "Consultoría informática y soluciones digitales",
-  headlineAccent: "construidas con rigor de ciberseguridad.",
+  headlineAccent: "con foco real en ciberseguridad.",
   subheadline:
-    "Soy Horacio Navarrete (hoxtxnDev). Combino ingeniería de software, seguridad ofensiva, operaciones SOC y análisis de amenazas para diseñar sistemas deterministas, auditar superficies de ataque y entregar soluciones técnicas verificables.",
+    "Soy Horacio Navarrete (hoxtxnDev). Desarrollo software a medida y ayudo a fortalecer sistemas desde una mirada práctica de ciberseguridad: auditoría técnica, análisis de amenazas y herramientas propias en Rust y Python.",
   primaryCta: {
     label: "Ver casos y soluciones",
     href: "#work",
@@ -41,7 +41,7 @@ export const HERO_CONTENT: HeroContent = {
     {
       value: "CCST · LCSPC",
       label: "Certificaciones activas",
-      detail: "Cisco CCST (2031) y Certiprof LCSPC/CEHPC; en ruta a eJPT, Sec+ y SC-200.",
+      detail: "Cisco CCST (2031) y Certiprof LCSPC/CEHPC; en ruta a eJPT, Sec+ y CPTS.",
     },
     {
       value: "HTB Lvl 30+",
@@ -315,13 +315,14 @@ export const EXPERIENCES: ExperienceItem[] = [
     ],
   },
   {
-    id: "exp-duoc",
-    period: "Presente",
-    role: "Consejero de Carrera (Academic Peer Advisor)",
-    organization: "Duoc UC · Concepción, Chile",
-    scope: "Liderazgo · Gestión Institucional",
+    id: "exp-builder",
+    period: "2025 – Presente",
+    role: "Desarrollo de Software & Tooling de Ciberseguridad",
+    organization: "Proyectos Independientes · Open Source & Laboratorios",
+    scope: "Rust · Python · Soluciones Digitales",
     highlights: [
-      "Orientación académica directa a estudiantes de la carrera, redacción de correspondencia institucional y seguimiento estructurado de casos ante la administración del programa.",
+      "Diseño e implementación de utilidades de seguridad propias sin dependencias innecesarias (HXSCAN-RUST v3.0, HXSCAN en Python stdlib y hoxLock bajo RFC 9106).",
+      "Desarrollo de soluciones web y backend con Java (Spring Boot), TypeScript/Next.js y PostgreSQL aplicando hardening de autenticación y buenas prácticas desde el diseño.",
     ],
   },
 ];
@@ -363,11 +364,11 @@ export const CERTIFICATIONS: CertificationItem[] = [
     detail: "Arquitectura, defensa y respuesta",
   },
   {
-    id: "cert-sc200",
-    name: "Microsoft Certified: Security Operations Analyst Associate (SC-200)",
-    issuer: "Microsoft",
+    id: "cert-cpts",
+    name: "HTB Certified Penetration Testing Specialist (CPTS)",
+    issuer: "Hack The Box",
     status: "En preparación",
-    detail: "Operaciones SOC, KQL y detección",
+    detail: "Pentesting de red, Active Directory y reporte técnico",
   },
 ];
 
@@ -399,12 +400,12 @@ export const ACHIEVEMENTS: AchievementItem[] = [
 ];
 
 export const EDUCATION: EducationSummary = {
-  degree: "Ingeniería en Informática — Mención Analista Programador",
+  degree: "Ingeniería en Informática — Mención Desarrollo de Software",
   institution: "Duoc UC (Instituto Profesional)",
   period: "2025 – Presente (2° Año)",
   location: "Concepción, Chile",
-  focus: "Redes de Computadores, Ciberseguridad, Desarrollo de Software y Sistemas de Bases de Datos.",
-  languages: "Español (Nativo) · Inglés (Intermedio Alto / B2)",
+  focus: "Desarrollo de Software, Redes de Computadores, Ciberseguridad y Sistemas de Bases de Datos.",
+  languages: "Español (Nativo) · Inglés (Avanzado / C1)",
 };
 
 export const LABS_CURATION: LabEntry[] = [

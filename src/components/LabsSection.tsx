@@ -23,13 +23,13 @@ export function LabsSection() {
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div className="max-w-xl">
             <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#38BDF8]">
-              04 // Labs &amp; Field Notes
+              04 // Labs &amp; Apuntes
             </p>
             <h2 className="mt-2.5 text-3xl font-medium tracking-[-0.03em] text-[#F3F5F8] sm:text-4xl">
-              Curaduría técnica
+              Notas técnicas
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-[#9AA4B2] sm:text-base">
-              Decisiones de arquitectura, estándares criptográficos y notas metodológicas extraídas directamente de mis proyectos e investigaciones.
+              Decisiones de arquitectura, criterios criptográficos y apuntes sacados directo de mis proyectos.
             </p>
           </div>
 
