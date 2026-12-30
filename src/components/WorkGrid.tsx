@@ -38,20 +38,20 @@ export function WorkGrid() {
   return (
     <section
       id="work"
-      className="border-t border-white/10 py-20 md:py-28"
+      className="py-14 md:py-20"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         {/* Encabezado de sección + filtros */}
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-xl">
             <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#38BDF8]">
-              01 // Selected Work
+              Proyectos seleccionados
             </p>
-            <h2 className="mt-2.5 text-3xl font-medium tracking-[-0.03em] text-[#F3F5F8] sm:text-4xl">
-              Casos técnicos y soluciones
-            </h2>
+            <h1 className="mt-2.5 text-3xl font-medium tracking-[-0.03em] text-[#F3F5F8] sm:text-5xl">
+              Casos técnicos de peso
+            </h1>
             <p className="mt-3 text-sm leading-relaxed text-[#9AA4B2] sm:text-base">
-              Herramientas propias y marcos de investigación desarrollados bajo estándares verificables. Abre cualquier caso para revisar arquitectura, trade-offs y galería.
+              Herramientas propias y marcos de investigación construidos desde cero. Abre cualquier proyecto para ver problema, arquitectura, trade-offs y galería.
             </p>
           </div>
 

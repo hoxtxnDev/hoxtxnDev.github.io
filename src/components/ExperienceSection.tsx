@@ -26,18 +26,18 @@ export function ExperienceSection() {
   return (
     <section
       id="experience"
-      className="border-t border-white/10 py-20 md:py-28"
+      className="py-14 md:py-20"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="max-w-2xl">
           <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#38BDF8]">
-            03 // Trayectoria, Certificaciones &amp; Logros
+            Trayectoria, Certificaciones &amp; Logros
           </p>
-          <h2 className="mt-2.5 text-3xl font-medium tracking-[-0.03em] text-[#F3F5F8] sm:text-4xl">
-            Respaldo técnico y formación verificable
-          </h2>
+          <h1 className="mt-2.5 text-3xl font-medium tracking-[-0.03em] text-[#F3F5F8] sm:text-5xl">
+            Experiencia, formación y camino técnico
+          </h1>
           <p className="mt-3 text-sm leading-relaxed text-[#9AA4B2] sm:text-base">
-            Experiencia en investigación coordinada con organismos institucionales, certificaciones activas en ciberseguridad y participación competitiva a nivel nacional.
+            Investigación coordinada en ciberseguridad, desarrollo de herramientas propias, certificaciones activas y participación competitiva nacional.
           </p>
         </div>
 

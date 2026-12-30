@@ -73,6 +73,39 @@ export interface LabEntry {
   repoLabel?: string;
 }
 
+export type LabVlogCategory = "Hack The Box" | "Red / SOC" | "Web / API" | "Systems";
+
+export type LabVlogStatus = "Resuelto" | "En análisis" | "Nota técnica";
+
+export interface LabWalkthroughStep {
+  phase: string;
+  title: string;
+  notes: string;
+  snippetLabel?: string;
+  snippet?: string;
+}
+
+export interface LabVlogEntry {
+  slug: string;
+  date: string;
+  category: LabVlogCategory;
+  platform: string;
+  target: string;
+  difficulty: string;
+  status: LabVlogStatus;
+  readingTime: string;
+  title: string;
+  summary: string;
+  objective: string;
+  tags: string[];
+  coverSrc?: string;
+  coverLabel: string;
+  previewId?: MediaPreviewId;
+  steps: LabWalkthroughStep[];
+  deadEnds: string[];
+  takeaways: string[];
+}
+
 export interface ProofHighlight {
   value: string;
   label: string;

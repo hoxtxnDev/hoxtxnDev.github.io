@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowDownRight, ArrowUpRight, Pause, Play } from "lucide-react";
+import { ArrowRight, Pause, Play } from "lucide-react";
 import { HERO_CONTENT } from "@/data/projects";
 import { MediaSlot } from "@/components/MediaSlot";
 
@@ -66,7 +67,7 @@ export function HeroReel() {
   return (
     <section
       id="top"
-      className="mx-auto max-w-6xl px-5 pb-20 pt-14 sm:px-8 sm:pt-20 md:pb-28"
+      className="mx-auto max-w-6xl px-5 pb-16 pt-14 sm:px-8 sm:pt-20 md:pb-24"
     >
       {/* Fila editorial de telemetría */}
       <motion.div
@@ -92,7 +93,7 @@ export function HeroReel() {
         <p className="mb-4 font-mono text-xs uppercase tracking-[0.14em] text-[#38BDF8]">
           {HERO_CONTENT.fullName} · @{HERO_CONTENT.handle}
         </p>
-        <h1 className="text-4xl font-medium leading-[1.04] tracking-[-0.035em] text-[#F3F5F8] sm:text-6xl lg:text-[4.1rem]">
+        <h1 className="text-4xl font-medium leading-[1.04] tracking-[-0.035em] text-[#F3F5F8] sm:text-6xl lg:text-[4.25rem]">
           {HERO_CONTENT.headline}{" "}
           <span className="text-[#CBD2DC]/75">{HERO_CONTENT.headlineAccent}</span>
         </h1>
@@ -110,24 +111,24 @@ export function HeroReel() {
         </p>
 
         <div className="flex flex-wrap items-center gap-3">
-          <a
+          <Link
             href={HERO_CONTENT.primaryCta.href}
             className="inline-flex items-center gap-2 rounded-full bg-[#F3F5F8] px-5 py-2.5 text-sm font-medium text-[#090B0E] transition-colors duration-200 hover:bg-[#38BDF8]"
           >
             <span>{HERO_CONTENT.primaryCta.label}</span>
-            <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
-          </a>
-          <a
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+          <Link
             href={HERO_CONTENT.secondaryCta.href}
             className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#11151C]/80 px-5 py-2.5 font-mono text-xs uppercase tracking-[0.08em] text-[#F3F5F8] backdrop-blur-md transition-colors duration-200 hover:border-[#38BDF8]/50 hover:text-[#38BDF8]"
           >
             <span>{HERO_CONTENT.secondaryCta.label}</span>
-            <ArrowUpRight className="h-3.5 w-3.5 text-[#38BDF8]" aria-hidden="true" />
-          </a>
+            <ArrowRight className="h-3.5 w-3.5 text-[#38BDF8]" aria-hidden="true" />
+          </Link>
         </div>
       </motion.div>
 
-      {/* Banda de credenciales y respaldo verificable */}
+      {/* Banda de hitos verificables */}
       <motion.div
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}

@@ -16,30 +16,30 @@ export function LabsSection() {
 
   return (
     <section
-      id="labs"
-      className="border-t border-white/10 py-20 md:py-28"
+      id="notas"
+      className="border-t border-white/10 py-16 md:py-24"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div className="max-w-xl">
             <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#38BDF8]">
-              04 // Labs &amp; Apuntes
+              Apuntes de arquitectura
             </p>
-            <h2 className="mt-2.5 text-3xl font-medium tracking-[-0.03em] text-[#F3F5F8] sm:text-4xl">
+            <h2 className="mt-2.5 text-2xl font-medium tracking-[-0.03em] text-[#F3F5F8] sm:text-3xl">
               Notas técnicas
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-[#9AA4B2] sm:text-base">
-              Decisiones de arquitectura, criterios criptográficos y apuntes sacados directo de mis proyectos.
+            <p className="mt-2.5 text-sm leading-relaxed text-[#9AA4B2]">
+              Decisiones de diseño, criterios criptográficos y apuntes rápidos sacados directo de mis proyectos.
             </p>
           </div>
 
           <span className="font-mono text-xs uppercase tracking-[0.12em] text-[#9AA4B2]">
-            {String(LABS_CURATION.length).padStart(2, "0")} notas activas
+            {String(LABS_CURATION.length).padStart(2, "0")} apuntes
           </span>
         </div>
 
-        {/* Lista compacta estilo editorial / Good Moves */}
-        <div className="mt-10 divide-y divide-white/10 rounded-2xl border border-white/10 bg-[#11151C]/78 px-4 backdrop-blur-md sm:px-6">
+        {/* Lista compacta expandible */}
+        <div className="mt-8 divide-y divide-white/10 rounded-2xl border border-white/10 bg-[#11151C]/78 px-4 backdrop-blur-md sm:px-6">
           {LABS_CURATION.map((entry) => {
             const isOpen = expandedId === entry.id;
 

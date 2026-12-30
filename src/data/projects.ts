@@ -12,20 +12,20 @@ import type {
 export const HERO_CONTENT: HeroContent = {
   fullName: "Horacio Navarrete Muñoz",
   handle: "hoxtxnDev",
-  roleTag: "Consultoría Informática · Soluciones Digitales · Ciberseguridad",
-  status: "Disponible para consultoría, proyectos digitales y roles SOC / AppSec",
+  roleTag: "Ingeniería de Software · Seguridad Ofensiva · Investigación Técnica",
+  status: "Abierto a oportunidades técnicas, equipos de seguridad y proyectos colaborativos",
   location: "Concepción, Chile · Remoto (LATAM / Global · UTC-3)",
-  headline: "Consultoría informática y soluciones digitales",
-  headlineAccent: "con foco real en ciberseguridad.",
+  headline: "Ingeniería de software",
+  headlineAccent: "y ciberseguridad desde el código.",
   subheadline:
-    "Soy Horacio Navarrete (hoxtxnDev). Desarrollo software a medida y ayudo a fortalecer sistemas desde una mirada práctica de ciberseguridad: auditoría técnica, análisis de amenazas y herramientas propias en Rust y Python.",
+    "Soy Horacio Navarrete (hoxtxnDev). Estudio Ingeniería en Informática (Desarrollo de Software), construyo herramientas propias en Rust y Python, y documento los laboratorios e investigaciones de ciberseguridad que voy resolviendo.",
   primaryCta: {
-    label: "Ver casos y soluciones",
-    href: "#work",
+    label: "Ver proyectos",
+    href: "/proyectos/",
   },
   secondaryCta: {
-    label: "Contactar / Consultoría",
-    href: "#contact",
+    label: "Abrir Labs / Vlog",
+    href: "/labs/",
   },
   proof: [
     {
@@ -46,7 +46,7 @@ export const HERO_CONTENT: HeroContent = {
     {
       value: "HTB Lvl 30+",
       label: "Práctica ofensiva real",
-      detail: "12° en CyberVaras CTF (Duoc UC), 28° en Llaitún CTF y laboratorios diarios.",
+      detail: "12° en CyberVaras CTF (Duoc UC), 28° en Llaitún CTF y labs diarios.",
     },
   ],
   reel: {
@@ -54,7 +54,7 @@ export const HERO_CONTENT: HeroContent = {
     label: "SHOWREEL 2026 — HXSCAN-RUST · HOXLOCK · MTD-HX",
     duration: "01:24",
     caption:
-      "Vista interactiva de mis tres pilares técnicos: ingeniería en Rust sin dependencias externas, criptografía aplicada RFC 9106 y documentación forense OSINT.",
+      "Resumen interactivo de mis proyectos principales: motor Mediator en Rust std, CLI criptográfica RFC 9106 y framework OSINT de 8 fases.",
     chapters: [
       {
         time: "00:00",
@@ -81,7 +81,7 @@ export const HERO_CONTENT: HeroContent = {
     githubUrl: "https://github.com/hoxtxnDev",
     linkedinUrl: "https://linkedin.com/in/horacio-navarrete",
     htbLabel: "Hack The Box: @hoxtxn (Level 30+)",
-    availability: "Consultoría Informática · Soluciones Digitales · Seguridad Ofensiva & SOC",
+    availability: "Software Engineering · Offensive Security · SOC & Threat Analysis",
   },
 };
 
@@ -254,49 +254,49 @@ export const CAPABILITIES: CapabilityGroup[] = [
   {
     id: "cap-security",
     index: "01",
-    title: "Consultoría en Ciberseguridad & Recon",
-    subtitle: "Evaluación de superficie de ataque, auditoría web y seguridad ofensiva ética.",
+    title: "Seguridad Ofensiva & Recon",
+    subtitle: "Enumeración, análisis de superficie y pruebas éticas controladas.",
     items: [
       "Pentesting, reconocimiento de red, enumeración DNS/servicios y análisis TCP/TLS",
-      "Auditoría de aplicaciones web y APIs REST (Burp Suite, Nmap, hardening de auth)",
+      "Seguridad en aplicaciones web y APIs REST (Nmap, Burp Suite, auditoría auth/JWT)",
       "Investigación OSINT pasiva y divulgación coordinada de vulnerabilidades (CVD)",
-      "Evaluación de exposición de datos y reportes ejecutivos + técnicos accionables",
+      "Redacción de reportes técnicos reproducibles y resolución continua en CTFs/HTB",
     ],
   },
   {
     id: "cap-soc",
     index: "02",
-    title: "Operaciones SOC, Detección & Compliance",
-    subtitle: "Monitoreo, análisis de amenazas y alineamiento normativo en Chile/LATAM.",
+    title: "Operaciones SOC & Análisis",
+    subtitle: "Detección, modelado de amenazas y marco regulatorio.",
     items: [
       "Operaciones SOC, Threat Hunting, análisis de ransomware y respuesta a incidentes",
-      "Mapeo con MITRE ATT&CK, redacción de reglas YARA y Sigma",
-      "Cumplimiento y marco legal: NIST, Ley 19.628, Ley 21.663 y Ley 21.595",
-      "Cobertura remota flexible para turnos SOC, soporte y análisis de alertas",
+      "Mapeo con MITRE ATT&CK, reglas YARA, Sigma e inspección en Wireshark/Suricata",
+      "Alineamiento normativo: NIST, Ley 19.628, Ley 21.663 y Ley 21.595",
+      "Disponibilidad remota flexible para turnos nocturnos, fines de semana y festivos",
     ],
   },
   {
     id: "cap-systems",
     index: "03",
-    title: "Soluciones Digitales & Ingeniería",
-    subtitle: "Desarrollo de software seguro, tooling propio y arquitectura mantenible.",
+    title: "Sistemas & Desarrollo",
+    subtitle: "Tooling propio, backend sólido y arquitectura desacoplada.",
     items: [
-      "Tooling y utilidades de sistemas en Rust (std) y Python multiplataforma",
+      "Rust orientado a sistemas (0 dependencias externas) y Python multiplataforma",
       "Desarrollo backend con Java (Spring Boot), Node.js, TypeScript y Bash",
-      "Interfaces web modernas con Next.js, React, Tailwind CSS y foco en rendimiento",
-      "Administración y hardening en Linux (Kali, Ubuntu/Debian), Windows y macOS",
+      "Frontend moderno con Next.js (App Router), React y Tailwind CSS",
+      "Entornos Linux (Kali, Ubuntu/Debian), Windows y macOS",
     ],
   },
   {
     id: "cap-data",
     index: "04",
-    title: "Datos, Redes & Entrega Segura",
-    subtitle: "Infraestructura base sólida, criptografía aplicada y despliegue limpio.",
+    title: "Datos, Redes & Criptografía",
+    subtitle: "Bases relacionales, networking base y buenas prácticas de entrega.",
     items: [
-      "Bases de datos relacionales: diseño y consultas en PostgreSQL, SQL y PL/SQL",
-      "Redes TCP/IP, modelo OSI, subnetting, LAN/WAN y fundamentos Cisco",
-      "Criptografía aplicada: generación CSPRNG (OsRng) y hashing Argon2id (RFC 9106)",
-      "Flujos CI/CD con Git/GitHub Actions, control de versiones y documentación viva",
+      "Modelado y consultas en PostgreSQL, SQL y PL/SQL",
+      "Fundamentos TCP/IP, modelo OSI, subnetting, LAN/WAN y Cisco",
+      "Criptografía aplicada: CSPRNG del kernel (OsRng) y Argon2id (RFC 9106)",
+      "Git/GitHub Actions con despliegue endurecido e integridad en CI/CD",
     ],
   },
 ];
@@ -319,10 +319,10 @@ export const EXPERIENCES: ExperienceItem[] = [
     period: "2025 – Presente",
     role: "Desarrollo de Software & Tooling de Ciberseguridad",
     organization: "Proyectos Independientes · Open Source & Laboratorios",
-    scope: "Rust · Python · Soluciones Digitales",
+    scope: "Rust · Python · Backend & Seguridad",
     highlights: [
       "Diseño e implementación de utilidades de seguridad propias sin dependencias innecesarias (HXSCAN-RUST v3.0, HXSCAN en Python stdlib y hoxLock bajo RFC 9106).",
-      "Desarrollo de soluciones web y backend con Java (Spring Boot), TypeScript/Next.js y PostgreSQL aplicando hardening de autenticación y buenas prácticas desde el diseño.",
+      "Desarrollo de aplicaciones web y backend con Java (Spring Boot), TypeScript/Next.js y PostgreSQL aplicando hardening de autenticación y arquitectura limpia.",
     ],
   },
 ];

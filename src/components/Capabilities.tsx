@@ -7,23 +7,23 @@ export function Capabilities() {
   return (
     <section
       id="capabilities"
-      className="border-t border-white/10 py-20 md:py-28"
+      className="border-t border-white/10 py-16 md:py-24"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="max-w-2xl">
           <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#38BDF8]">
-            02 // Servicios &amp; Capacidades
+            Stack &amp; Áreas Técnicas
           </p>
           <h2 className="mt-2.5 text-3xl font-medium tracking-[-0.03em] text-[#F3F5F8] sm:text-4xl">
-            Consultoría informática y ciberseguridad aplicada
+            Herramientas y dominios con los que trabajo
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-[#9AA4B2] sm:text-base">
-            Desde evaluación de superficie de ataque y cumplimiento normativo hasta desarrollo de software determinista y soporte SOC.
+            Tecnologías, protocolos y prácticas que uso en mis proyectos de software, laboratorios de red y análisis de seguridad.
           </p>
         </div>
 
         {/* 4 columnas limpias sin barras de porcentaje */}
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {CAPABILITIES.map((group, idx) => (
             <motion.div
               key={group.id}
@@ -38,7 +38,7 @@ export function Capabilities() {
                   {group.index}
                 </span>
                 <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#9AA4B2]">
-                  {group.items.length} ejes
+                  {group.items.length} áreas
                 </span>
               </div>
 
