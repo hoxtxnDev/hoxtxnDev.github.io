@@ -23,23 +23,23 @@ export function LabsSection() {
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div className="max-w-xl">
             <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#38BDF8]">
-              03 // Labs &amp; Field Notes
+              04 // Labs &amp; Field Notes
             </p>
             <h2 className="mt-2.5 text-3xl font-medium tracking-[-0.03em] text-[#F3F5F8] sm:text-4xl">
               Curaduría técnica
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-[#9AA4B2] sm:text-base">
-              Decisiones de diseño, estándares criptográficos y notas de investigación extraídas directamente de código en producción.
+              Decisiones de arquitectura, estándares criptográficos y notas metodológicas extraídas directamente de mis proyectos e investigaciones.
             </p>
           </div>
 
           <span className="font-mono text-xs uppercase tracking-[0.12em] text-[#9AA4B2]">
-            {String(LABS_CURATION.length).padStart(2, "0")} entradas activas
+            {String(LABS_CURATION.length).padStart(2, "0")} notas activas
           </span>
         </div>
 
         {/* Lista compacta estilo editorial / Good Moves */}
-        <div className="mt-10 divide-y divide-white/10 border-y border-white/10">
+        <div className="mt-10 divide-y divide-white/10 rounded-2xl border border-white/10 bg-[#11151C]/78 px-4 backdrop-blur-md sm:px-6">
           {LABS_CURATION.map((entry) => {
             const isOpen = expandedId === entry.id;
 
@@ -49,7 +49,7 @@ export function LabsSection() {
                   type="button"
                   onClick={() => toggleRow(entry.id)}
                   aria-expanded={isOpen}
-                  className="grid w-full grid-cols-1 gap-3 py-6 text-left transition-colors hover:bg-white/[0.015] md:grid-cols-[90px_190px_1fr_auto] md:items-baseline md:gap-6 md:px-2"
+                  className="grid w-full grid-cols-1 gap-3 py-6 text-left transition-colors md:grid-cols-[90px_190px_1fr_auto] md:items-baseline md:gap-6"
                 >
                   <span className="font-mono text-xs text-[#9AA4B2]">
                     {entry.index} · {entry.date}
@@ -90,7 +90,7 @@ export function LabsSection() {
                       transition={{ duration: 0.24, ease: "easeOut" }}
                       className="overflow-hidden"
                     >
-                      <div className="mb-6 rounded-xl border border-white/10 bg-[#11151C] p-5 md:ml-[280px]">
+                      <div className="mb-6 rounded-xl border border-white/10 bg-[#090B0E]/85 p-5 md:ml-[280px]">
                         <p className="text-sm leading-7 text-[#F3F5F8]/85">
                           {entry.detail}
                         </p>

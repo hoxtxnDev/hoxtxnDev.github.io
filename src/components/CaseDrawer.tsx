@@ -59,7 +59,7 @@ export function CaseDrawer({ project, onClose }: CaseDrawerProps) {
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ type: "spring", damping: 32, stiffness: 310 }}
-            className="relative z-10 flex h-full w-full max-w-2xl flex-col border-l border-white/10 bg-[#0D1016] text-[#F3F5F8] shadow-2xl"
+            className="relative z-10 flex h-full w-full max-w-2xl flex-col border-l border-white/10 bg-[#0D1016]/95 text-[#F3F5F8] shadow-2xl backdrop-blur-xl"
           >
             {/* Header fijo del Drawer */}
             <div className="flex items-start justify-between gap-4 border-b border-white/10 bg-[#090B0E]/90 px-6 py-5 backdrop-blur-md">
@@ -102,6 +102,7 @@ export function CaseDrawer({ project, onClose }: CaseDrawerProps) {
                 src={project.media.coverSrc}
                 label={project.media.coverLabel}
                 aspectRatio="16/9"
+                previewId={project.media.coverPreviewId}
               />
 
               {/* Métricas clave */}
@@ -187,7 +188,7 @@ export function CaseDrawer({ project, onClose }: CaseDrawerProps) {
                     04 // Galería técnica
                   </h3>
                   <span className="font-mono text-[11px] text-[#9AA4B2]">
-                    {project.media.gallery.length} slots
+                    {project.media.gallery.length} vistas
                   </span>
                 </div>
 
@@ -201,6 +202,7 @@ export function CaseDrawer({ project, onClose }: CaseDrawerProps) {
                         src={item.src}
                         label={item.label}
                         aspectRatio={item.aspectRatio}
+                        previewId={item.previewId}
                       />
                     </div>
                   ))}

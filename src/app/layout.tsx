@@ -15,16 +15,16 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "hoxtxnDev — Software Engineering & Cybersecurity",
+  title: "Horacio Navarrete (hoxtxnDev) — Consultor Informática & Ciberseguridad",
   description:
-    "Portafolio técnico de hoxtxnDev: ingeniería determinista en Rust, seguridad ofensiva, criptografía aplicada (Argon2id RFC 9106) y metodología OSINT (MTD-HX).",
+    "Portafolio personal de Horacio Navarrete Muñoz (hoxtxnDev): consultoría informática, soluciones digitales seguras, seguridad ofensiva, operaciones SOC y proyectos técnicos (HXSCAN-RUST, hoxLock, MTD-HX).",
   icons: {
     icon: "/favicon.svg",
   },
   openGraph: {
-    title: "hoxtxnDev — Software Engineering & Cybersecurity",
+    title: "Horacio Navarrete (hoxtxnDev) — Consultor Informática & Ciberseguridad",
     description:
-      "Casos técnicos (HXSCAN-RUST, hoxLock, MTD-HX), capacidades de ingeniería y notas de arquitectura.",
+      "Consultoría informática, soluciones digitales enfocadas en ciberseguridad, trayectoria certificada y casos técnicos.",
     type: "website",
     locale: "es_CL",
   },

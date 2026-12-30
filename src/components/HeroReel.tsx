@@ -60,6 +60,7 @@ export function HeroReel() {
 
   const activeChapterIndex =
     elapsed >= CHAPTER_SECONDS[2] ? 2 : elapsed >= CHAPTER_SECONDS[1] ? 1 : 0;
+  const activeChapter = HERO_CONTENT.reel.chapters[activeChapterIndex];
   const progressPercent = Math.min(100, (elapsed / REEL_TOTAL_SECONDS) * 100);
 
   return (
@@ -72,11 +73,11 @@ export function HeroReel() {
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.45, ease: "easeOut" }}
-        className="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4 font-mono text-[11px] uppercase tracking-[0.12em] text-[#9AA4B2]"
+        className="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-white/15 pb-4 font-mono text-[11px] uppercase tracking-[0.12em] text-[#9AA4B2]"
       >
         <span className="inline-flex items-center gap-2 text-[#F3F5F8]">
           <span className="h-1.5 w-1.5 rounded-full bg-[#38BDF8]" />
-          {HERO_CONTENT.status}
+          {HERO_CONTENT.roleTag}
         </span>
         <span>{HERO_CONTENT.location}</span>
       </motion.div>
@@ -88,9 +89,12 @@ export function HeroReel() {
         transition={{ duration: 0.55, delay: 0.06, ease: "easeOut" }}
         className="max-w-4xl"
       >
-        <h1 className="text-4xl font-medium leading-[1.04] tracking-[-0.035em] text-[#F3F5F8] sm:text-6xl lg:text-[4.25rem]">
+        <p className="mb-4 font-mono text-xs uppercase tracking-[0.14em] text-[#38BDF8]">
+          {HERO_CONTENT.fullName} · @{HERO_CONTENT.handle}
+        </p>
+        <h1 className="text-4xl font-medium leading-[1.04] tracking-[-0.035em] text-[#F3F5F8] sm:text-6xl lg:text-[4.1rem]">
           {HERO_CONTENT.headline}{" "}
-          <span className="text-[#9AA4B2]">{HERO_CONTENT.headlineAccent}</span>
+          <span className="text-[#CBD2DC]/75">{HERO_CONTENT.headlineAccent}</span>
         </h1>
       </motion.div>
 
@@ -101,7 +105,7 @@ export function HeroReel() {
         transition={{ duration: 0.55, delay: 0.14, ease: "easeOut" }}
         className="mt-8 flex flex-col justify-between gap-6 md:flex-row md:items-end"
       >
-        <p className="max-w-xl text-base leading-relaxed text-[#9AA4B2] sm:text-lg">
+        <p className="max-w-2xl text-base leading-relaxed text-[#CBD2DC]/85 sm:text-lg">
           {HERO_CONTENT.subheadline}
         </p>
 
@@ -115,9 +119,7 @@ export function HeroReel() {
           </a>
           <a
             href={HERO_CONTENT.secondaryCta.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#11151C] px-5 py-2.5 font-mono text-xs uppercase tracking-[0.08em] text-[#F3F5F8] transition-colors duration-200 hover:border-white/25"
+            className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#11151C]/80 px-5 py-2.5 font-mono text-xs uppercase tracking-[0.08em] text-[#F3F5F8] backdrop-blur-md transition-colors duration-200 hover:border-[#38BDF8]/50 hover:text-[#38BDF8]"
           >
             <span>{HERO_CONTENT.secondaryCta.label}</span>
             <ArrowUpRight className="h-3.5 w-3.5 text-[#38BDF8]" aria-hidden="true" />
@@ -125,20 +127,46 @@ export function HeroReel() {
         </div>
       </motion.div>
 
-      {/* Bloque Showreel estilo Breeder */}
+      {/* Banda de credenciales y respaldo verificable */}
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.55, delay: 0.18, ease: "easeOut" }}
+        className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4"
+      >
+        {HERO_CONTENT.proof.map((item) => (
+          <div
+            key={item.label}
+            className="rounded-xl border border-white/10 bg-[#11151C]/78 p-4 backdrop-blur-md"
+          >
+            <p className="font-mono text-lg font-medium tracking-[-0.02em] text-[#F3F5F8]">
+              {item.value}
+            </p>
+            <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-[#38BDF8]">
+              {item.label}
+            </p>
+            <p className="mt-2 text-xs leading-relaxed text-[#9AA4B2]">
+              {item.detail}
+            </p>
+          </div>
+        ))}
+      </motion.div>
+
+      {/* Bloque Showreel estilo editorial */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.65, delay: 0.22, ease: "easeOut" }}
-        className="mt-12 rounded-2xl border border-white/10 bg-[#11151C] p-2.5 sm:mt-14 sm:p-3.5"
+        transition={{ duration: 0.65, delay: 0.24, ease: "easeOut" }}
+        className="mt-10 rounded-2xl border border-white/12 bg-[#11151C]/82 p-2.5 backdrop-blur-md sm:mt-12 sm:p-3.5"
       >
         <div className="relative">
           <MediaSlot
             src={HERO_CONTENT.reel.src}
-            label={HERO_CONTENT.reel.label}
+            label={activeChapter?.slideLabel ?? HERO_CONTENT.reel.label}
             aspectRatio="16/9"
             isPlaying={isPlaying}
             videoRef={videoRef}
+            previewId={activeChapter?.previewId ?? "hxscan-cover"}
           />
 
           {/* Control flotante Play / Pause */}
@@ -184,7 +212,7 @@ export function HeroReel() {
 
           <div className="grid gap-2 sm:grid-cols-3">
             {HERO_CONTENT.reel.chapters.map((chapter, idx) => {
-              const isCurrent = isPlaying && activeChapterIndex === idx;
+              const isCurrent = activeChapterIndex === idx;
               return (
                 <button
                   key={chapter.time}
@@ -192,8 +220,8 @@ export function HeroReel() {
                   onClick={() => handleJumpToChapter(idx)}
                   className={`flex flex-col items-start rounded-lg border px-3 py-2 text-left transition-colors duration-200 ${
                     isCurrent
-                      ? "border-[#38BDF8]/50 bg-[#090B0E] text-[#F3F5F8]"
-                      : "border-white/10 bg-[#090B0E]/60 text-[#9AA4B2] hover:border-white/20 hover:text-[#F3F5F8]"
+                      ? "border-[#38BDF8]/50 bg-[#090B0E]/95 text-[#F3F5F8]"
+                      : "border-white/10 bg-[#090B0E]/60 text-[#9AA4B2] hover:border-white/25 hover:text-[#F3F5F8]"
                   }`}
                 >
                   <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#38BDF8]">

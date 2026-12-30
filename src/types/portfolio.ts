@@ -2,6 +2,18 @@ export type ProjectCategory = "Security" | "Systems" | "Research";
 
 export type MediaAspectRatio = "16/9" | "4/3";
 
+export type MediaPreviewId =
+  | "hxscan-cover"
+  | "hxscan-mediator"
+  | "hxscan-stealth"
+  | "hxscan-tls"
+  | "hoxlock-cover"
+  | "hoxlock-cli"
+  | "hoxlock-bench"
+  | "mtdhx-cover"
+  | "mtdhx-phases"
+  | "mtdhx-case";
+
 export interface ProjectMetric {
   label: string;
   value: string;
@@ -11,11 +23,13 @@ export interface ProjectGalleryItem {
   src?: string;
   label: string;
   aspectRatio: MediaAspectRatio;
+  previewId?: MediaPreviewId;
 }
 
 export interface ProjectMedia {
   coverSrc?: string;
   coverLabel: string;
+  coverPreviewId?: MediaPreviewId;
   gallery: ProjectGalleryItem[];
 }
 
@@ -59,8 +73,51 @@ export interface LabEntry {
   repoLabel?: string;
 }
 
+export interface ProofHighlight {
+  value: string;
+  label: string;
+  detail: string;
+}
+
+export interface ExperienceItem {
+  id: string;
+  period: string;
+  role: string;
+  organization: string;
+  scope: string;
+  highlights: string[];
+}
+
+export type CertificationStatus = "Vigente" | "Completado" | "En curso" | "En preparación";
+
+export interface CertificationItem {
+  id: string;
+  name: string;
+  issuer: string;
+  status: CertificationStatus;
+  detail: string;
+}
+
+export interface AchievementItem {
+  id: string;
+  rank: string;
+  event: string;
+  detail: string;
+}
+
+export interface EducationSummary {
+  degree: string;
+  institution: string;
+  period: string;
+  location: string;
+  focus: string;
+  languages: string;
+}
+
 export interface HeroContent {
+  fullName: string;
   handle: string;
+  roleTag: string;
   status: string;
   location: string;
   headline: string;
@@ -74,16 +131,24 @@ export interface HeroContent {
     label: string;
     href: string;
   };
+  proof: ProofHighlight[];
   reel: {
     src?: string;
     label: string;
     duration: string;
     caption: string;
-    chapters: { time: string; title: string }[];
+    chapters: {
+      time: string;
+      title: string;
+      previewId: MediaPreviewId;
+      slideLabel: string;
+    }[];
   };
   contact: {
     email: string;
     githubUrl: string;
+    linkedinUrl: string;
+    htbLabel: string;
     availability: string;
   };
 }

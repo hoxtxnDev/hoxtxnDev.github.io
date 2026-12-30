@@ -48,10 +48,10 @@ export function WorkGrid() {
               01 // Selected Work
             </p>
             <h2 className="mt-2.5 text-3xl font-medium tracking-[-0.03em] text-[#F3F5F8] sm:text-4xl">
-              Casos técnicos de peso
+              Casos técnicos y soluciones
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-[#9AA4B2] sm:text-base">
-              Sistemas construidos desde fundamentos explícitos. Haz clic en cualquier caso para abrir el desglose de problema, arquitectura y trade-offs.
+              Herramientas propias y marcos de investigación desarrollados bajo estándares verificables. Abre cualquier caso para revisar arquitectura, trade-offs y galería.
             </p>
           </div>
 
@@ -75,10 +75,10 @@ export function WorkGrid() {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => handleFilterChange(filter)}
-                  className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 font-mono text-xs transition-colors duration-200 ${
+                  className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 font-mono text-xs backdrop-blur-md transition-colors duration-200 ${
                     isActive
                       ? "border-[#F3F5F8] bg-[#F3F5F8] text-[#090B0E]"
-                      : "border-white/10 bg-[#11151C] text-[#9AA4B2] hover:border-white/25 hover:text-[#F3F5F8]"
+                      : "border-white/10 bg-[#11151C]/80 text-[#9AA4B2] hover:border-white/25 hover:text-[#F3F5F8]"
                   }`}
                 >
                   <span>{filter}</span>
@@ -109,7 +109,7 @@ export function WorkGrid() {
                 initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.35, delay: index * 0.05, ease: "easeOut" }}
-                className={`group rounded-2xl border border-white/10 bg-[#11151C] transition-colors duration-300 hover:border-white/25 ${
+                className={`group rounded-2xl border border-white/10 bg-[#11151C]/82 backdrop-blur-md transition-colors duration-300 hover:border-white/25 ${
                   isOddLastCard ? "md:col-span-2" : ""
                 }`}
               >
@@ -128,7 +128,8 @@ export function WorkGrid() {
                       src={project.media.coverSrc}
                       label={project.media.coverLabel}
                       aspectRatio="16/9"
-                      className="transition-colors duration-300 group-hover:border-[#38BDF8]/35"
+                      previewId={project.media.coverPreviewId}
+                      className="transition-colors duration-300 group-hover:border-[#38BDF8]/40"
                     />
                   </div>
 
@@ -152,7 +153,7 @@ export function WorkGrid() {
                         <h3 className="text-xl font-medium tracking-[-0.025em] text-[#F3F5F8] transition-colors group-hover:text-[#38BDF8] sm:text-2xl">
                           {project.title}
                         </h3>
-                        <span className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/10 bg-[#090B0E] text-[#9AA4B2] transition-all duration-200 group-hover:border-[#38BDF8]/50 group-hover:text-[#38BDF8]">
+                        <span className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/10 bg-[#090B0E]/85 text-[#9AA4B2] transition-all duration-200 group-hover:border-[#38BDF8]/50 group-hover:text-[#38BDF8]">
                           <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                         </span>
                       </div>
@@ -182,7 +183,7 @@ export function WorkGrid() {
                           {project.stack.slice(0, 4).map((tag) => (
                             <span
                               key={tag}
-                              className="rounded border border-white/10 bg-[#090B0E] px-2 py-0.5 font-mono text-[10px] text-[#9AA4B2]"
+                              className="rounded border border-white/10 bg-[#090B0E]/85 px-2 py-0.5 font-mono text-[10px] text-[#9AA4B2]"
                             >
                               {tag}
                             </span>
@@ -214,7 +215,7 @@ export function WorkGrid() {
             <button
               type="button"
               onClick={handleLoadMore}
-              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#11151C] px-6 py-2.5 font-mono text-xs uppercase tracking-[0.1em] text-[#F3F5F8] transition-colors duration-200 hover:border-[#38BDF8]/60 hover:text-[#38BDF8]"
+              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#11151C]/85 px-6 py-2.5 font-mono text-xs uppercase tracking-[0.1em] text-[#F3F5F8] backdrop-blur-md transition-colors duration-200 hover:border-[#38BDF8]/60 hover:text-[#38BDF8]"
             >
               <Plus className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Load More (+{remainingCount})</span>
