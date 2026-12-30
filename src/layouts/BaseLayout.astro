@@ -1,0 +1,274 @@
+---
+import '../styles/theme.css';
+
+interface MarkdownFrontmatter {
+  title?: string;
+  date?: string;
+  category?: string;
+  target?: string;
+  tags?: string[];
+  excerpt?: string;
+  description?: string;
+  readingTime?: string;
+}
+
+interface Props {
+  title?: string;
+  description?: string;
+  activeNav?: '/' | '/writeups/' | '/labs/' | '/ruta/' | '/terminal/';
+  frontmatter?: MarkdownFrontmatter;
+}
+
+const { frontmatter } = Astro.props;
+const isMarkdownPage = Boolean(frontmatter);
+
+const pageTitle = frontmatter?.title
+  ? `${frontmatter.title} — hoxtxnDev`
+  : Astro.props.title
+    ? `${Astro.props.title} — hoxtxnDev`
+    : 'hoxtxnDev — Seguridad Ofensiva, Writeups & Labs';
+
+const pageDescription =
+  frontmatter?.excerpt ??
+  frontmatter?.description ??
+  Astro.props.description ??
+  'Bitácora técnica de hoxtxnDev: seguridad ofensiva, writeups CTF/HTB, desarrollo backend y laboratorios.';
+
+const currentPath = Astro.url.pathname;
+const activeNav =
+  Astro.props.activeNav ??
+  (isMarkdownPage
+    ? '/writeups/'
+    : currentPath === '/'
+      ? '/'
+      : currentPath.startsWith('/writeups')
+        ? '/writeups/'
+        : currentPath.startsWith('/labs')
+          ? '/labs/'
+          : currentPath.startsWith('/ruta')
+            ? '/ruta/'
+            : currentPath.startsWith('/terminal')
+              ? '/terminal/'
+              : '/');
+
+const navItems: Array<{ label: string; href: Props['activeNav'] }> = [
+  { label: '/home', href: '/' },
+  { label: '/writeups', href: '/writeups/' },
+  { label: '/labs', href: '/labs/' },
+  { label: '/ruta', href: '/ruta/' },
+  { label: '/terminal', href: '/terminal/' },
+];
+
+const asciiOwl = `      /\\         /\\
+     /  \\_______/  \\
+    /               \\
+   |   (o)     (o)   |
+   |        v        |
+    \\   '-------'   /
+    /\\             /\\
+   /  \\   /\\_/\\   /  \\
+  |    \\  / | \\  /    |
+  |  |  \\/  |  \\/  |  |
+   \\  \\     |     /  /
+    \\  '---.|.---'  /
+     '----._|_.----'
+          / | \\
+         ^  ^  ^`;
+---
+
+<!doctype html>
+<html lang="es" data-theme="1986">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={pageDescription} />
+    <meta name="color-scheme" content="dark" />
+    <title>{pageTitle}</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Inicialización síncrona del tema CRT antes del primer render para evitar parpadeo -->
+    <script is:inline>
+      (() => {
+        const KEY = 'hoxtxndev-theme';
+        const VALID = ['1986', 'pipboy', 'clean'];
+        try {
+          const saved = localStorage.getItem(KEY);
+          const theme = VALID.includes(saved) ? saved : '1986';
+          document.documentElement.dataset.theme = theme;
+        } catch {
+          document.documentElement.dataset.theme = '1986';
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <!-- Marca de agua ASCII fija y centrada (z-index: -1, contraste ultrabajo) -->
+    <pre class="owl-watermark" aria-hidden="true">{asciiOwl}</pre>
+
+    <!-- Capa fija de filtro CRT (scanlines + viñeta radial) -->
+    <div class="crt-overlay" aria-hidden="true"></div>
+
+    <!-- Capa fija de ruido analógico SVG inline (feTurbulence + micro-animación steps(2)) -->
+    <div class="crt-noise" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none">
+        <filter id="crt-analog-noise">
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.82"
+            numOctaves="2"
+            stitchTiles="stitch"
+          />
+        </filter>
+        <rect width="100%" height="100%" filter="url(#crt-analog-noise)" />
+      </svg>
+    </div>
+
+    <div class="site-shell">
+      <header class="site-header">
+        <div class="header-top">
+          <a class="brand-handle" href="/" aria-label="Inicio hoxtxnDev">
+            hoxtxnDev<span class="brand-accent">@lab</span>:~$
+          </a>
+          <button
+            type="button"
+            id="crt-mode-toggle"
+            class="crt-toggle"
+            aria-label="Cambiar modo visual CRT"
+            title="Alternar tema: 1986 → PIP-BOY → CLEAN"
+          >
+            [ CRT: 1986 ]
+          </button>
+        </div>
+
+        <nav class="site-nav" aria-label="Navegación principal">
+          {
+            navItems.map((item) => (
+              <a
+                href={item.href}
+                class={activeNav === item.href ? 'is-active' : undefined}
+                aria-current={activeNav === item.href ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            ))
+          }
+        </nav>
+      </header>
+
+      <main class="site-main">
+        {
+          isMarkdownPage && frontmatter ? (
+            <>
+              <header class="article-header">
+                <a class="article-back" href="/writeups/">
+                  &larr; /writeups/
+                </a>
+                <div class="entry-meta">
+                  {frontmatter.date && <span>{frontmatter.date}</span>}
+                  {frontmatter.category && (
+                    <>
+                      <span>//</span>
+                      <span class="entry-cat">[{frontmatter.category}]</span>
+                    </>
+                  )}
+                  {frontmatter.target && (
+                    <>
+                      <span>//</span>
+                      <span>{frontmatter.target}</span>
+                    </>
+                  )}
+                  {frontmatter.readingTime && (
+                    <>
+                      <span>//</span>
+                      <span>{frontmatter.readingTime}</span>
+                    </>
+                  )}
+                </div>
+                <h1 class="article-title">{frontmatter.title}</h1>
+                {frontmatter.tags && frontmatter.tags.length > 0 && (
+                  <div class="tag-row">
+                    {frontmatter.tags.map((tag) => (
+                      <span class="tag-chip">#{tag}</span>
+                    ))}
+                  </div>
+                )}
+              </header>
+
+              <article class="prose">
+                <slot />
+              </article>
+
+              <div class="article-footer">
+                <a href="/writeups/">&larr; Volver al índice de writeups</a>
+                <a href="/terminal/">Abrir consola &rarr;</a>
+              </div>
+            </>
+          ) : (
+            <slot />
+          )
+        }
+      </main>
+
+      <footer class="site-footer">
+        <span>hoxtxnDev // NO_TRACKERS // STATIC_BUILD</span>
+        <div class="footer-links">
+          <a href="https://github.com/hoxtxnDev" target="_blank" rel="noopener noreferrer">github</a>
+          <a href="https://app.hackthebox.com/" target="_blank" rel="noopener noreferrer">htb</a>
+          <a href="/api/nodes.json">/api/nodes.json</a>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Controlador global de temas CRT (compartido con el header y /terminal/) -->
+    <script is:inline>
+      (() => {
+        const STORAGE_KEY = 'hoxtxndev-theme';
+        const ORDER = ['1986', 'pipboy', 'clean'];
+        const LABELS = {
+          '1986': '[ CRT: 1986 ]',
+          pipboy: '[ CRT: PIP-BOY ]',
+          clean: '[ CRT: CLEAN ]',
+        };
+
+        const btn = document.getElementById('crt-mode-toggle');
+
+        function applyTheme(theme) {
+          const next = ORDER.includes(theme) ? theme : '1986';
+          document.documentElement.dataset.theme = next;
+          try {
+            localStorage.setItem(STORAGE_KEY, next);
+          } catch {
+            // Ignorar si storage está bloqueado
+          }
+          if (btn) {
+            btn.textContent = LABELS[next];
+          }
+          window.dispatchEvent(new CustomEvent('hoxtxn:theme-change', { detail: { theme: next } }));
+          return next;
+        }
+
+        function cycleTheme() {
+          const current = document.documentElement.dataset.theme || '1986';
+          const idx = ORDER.indexOf(current);
+          const next = ORDER[(idx + 1) % ORDER.length];
+          return applyTheme(next);
+        }
+
+        // Exponer API mínima para /terminal/ (comando `theme`)
+        window.hoxtxnTheme = {
+          get: () => document.documentElement.dataset.theme || '1986',
+          set: applyTheme,
+          cycle: cycleTheme,
+          valid: ORDER.slice(),
+        };
+
+        // Sincronizar etiqueta inicial del botón
+        applyTheme(document.documentElement.dataset.theme || '1986');
+
+        if (btn) {
+          btn.addEventListener('click', cycleTheme);
+        }
+      })();
+    </script>
+  </body>
+</html>

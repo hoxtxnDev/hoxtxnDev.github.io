@@ -1,0 +1,68 @@
+{
+  "operator": "hoxtxnDev",
+  "station": "CONCEPCION_04",
+  "status": "ONLINE",
+  "updated": "2026-12-29",
+  "nodes": [
+    {
+      "id": "NODE-01",
+      "name": "IRONVEIL // HTB LINUX",
+      "category": "htb",
+      "target": "10.10.11.42",
+      "stack": "Nginx / PHP 8.2 / Linux SUID",
+      "status": "PWNED",
+      "summary": "Enumeración de vhosts, LFI encadenado a ejecución remota vía wrapper y escalada a root explotando un binario SUID con PATH relativo.",
+      "url": "/writeups/htb-ironveil-linux/"
+    },
+    {
+      "id": "NODE-02",
+      "name": "JWT-AUDIT-BENCH",
+      "category": "backend",
+      "target": "api.lab.local:8443",
+      "stack": "Spring Boot / JWT / Python",
+      "status": "ACTIVE",
+      "summary": "Banco de pruebas controlado para auditar validación de algoritmos JWT (alg:none, RS256→HS256, kid injection) y reglas de hardening.",
+      "url": "/writeups/auditoria-jwt-apis-rest/"
+    },
+    {
+      "id": "NODE-03",
+      "name": "NMAP-IDS-SANDBOX",
+      "category": "network",
+      "target": "192.168.56.0/24",
+      "stack": "Nmap / Suricata / Wireshark",
+      "status": "ACTIVE",
+      "summary": "Laboratorio aislado con sensor Suricata para medir huella de sondas SYN, timing templates, fragmentación y puertos origen.",
+      "url": "/writeups/nmap-evasion-ids-lab/"
+    },
+    {
+      "id": "NODE-04",
+      "name": "WPA2-PMKID-LAB",
+      "category": "wireless",
+      "target": "WLAN_TEST_AP",
+      "stack": "hcxdumptool / hashcat / WPA2",
+      "status": "PWNED",
+      "summary": "Captura de handshake y PMKID sobre punto de acceso propio, análisis de diccionarios y auditoría offline con reglas de hashcat.",
+      "url": "/labs/"
+    },
+    {
+      "id": "NODE-05",
+      "name": "SPRING-HARDENED-MS",
+      "category": "backend",
+      "target": "github.com/hoxtxnDev",
+      "stack": "Java / Spring Security / Docker",
+      "status": "ACTIVE",
+      "summary": "Arquitectura de microservicios con rotación de claves JWKS, rate limiting perimetral y registro estructurado sin fugas de secretos.",
+      "url": "https://github.com/hoxtxnDev"
+    },
+    {
+      "id": "NODE-06",
+      "name": "AD-KERBEROS-RANGE",
+      "category": "active-directory",
+      "target": "CORP.LOCAL // VLAN 40",
+      "stack": "Windows Server / BloodHound / Impacket",
+      "status": "LOCKED",
+      "summary": "Despliegue local de dominio Active Directory para practicar Kerberoasting, AS-REP Roasting y abuso de ACLs en entorno aislado.",
+      "url": "/labs/"
+    }
+  ]
+}

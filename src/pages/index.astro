@@ -1,0 +1,113 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+interface WriteupModule {
+  url: string;
+  frontmatter: {
+    title: string;
+    date: string;
+    category: string;
+    target?: string;
+    excerpt: string;
+  };
+}
+
+const modules = import.meta.glob<WriteupModule>('./writeups/*.md', { eager: true });
+
+const latestEntries = Object.values(modules)
+  .sort((a, b) => (b.frontmatter.date || '').localeCompare(a.frontmatter.date || ''))
+  .slice(0, 3)
+  .map((entry) => ({
+    ...entry.frontmatter,
+    href: entry.url.endsWith('/') ? entry.url : `${entry.url}/`,
+  }));
+---
+
+<BaseLayout
+  title="Inicio"
+  description="hoxtxnDev — Seguridad ofensiva, writeups CTF/HTB, desarrollo backend y laboratorios controlados."
+  activeNav="/"
+>
+  <section class="page-intro">
+    <div class="telemetry-strip">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span>NODE: CONCEPCION_04 // STATUS: <strong>ONLINE</strong></span>
+    </div>
+
+    <h1 class="page-title">
+      hoxtxnDev<span class="accent-led">@lab</span>:~$
+    </h1>
+
+    <p class="page-desc">
+      Bitácora técnica de seguridad ofensiva, writeups de CTF/HTB y desarrollo backend.<br />
+      Apuntes sobrios mientras audito servicios, rompo máquinas y documento cada hallazgo.
+    </p>
+
+    <div class="action-links">
+      <a class="btn-link is-primary" href="/writeups/">[ explorar writeups ]</a>
+      <a class="btn-link" href="/terminal/">[ abrir terminal ]</a>
+      <a class="btn-link" href="/labs/">[ ver labs ]</a>
+    </div>
+  </section>
+
+  <section class="section-block" aria-labelledby="latest-heading">
+    <div class="section-head">
+      <h2 id="latest-heading">Últimas entradas</h2>
+      <a class="section-meta" href="/writeups/">ver índice completo &rarr;</a>
+    </div>
+
+    <ul class="entry-list">
+      {
+        latestEntries.map((post) => (
+          <li class="entry-card">
+            <div class="entry-meta">
+              <span>{post.date}</span>
+              <span>//</span>
+              <span class="entry-cat">[{post.category}]</span>
+              {post.target && (
+                <>
+                  <span>//</span>
+                  <span>{post.target}</span>
+                </>
+              )}
+            </div>
+            <a class="entry-title" href={post.href}>
+              {post.title}
+            </a>
+            <p class="entry-excerpt">{post.excerpt}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="section-block" aria-labelledby="sys-heading">
+    <div class="section-head">
+      <h2 id="sys-heading">Accesos directos</h2>
+      <span class="section-meta">SYS // MAP</span>
+    </div>
+
+    <ul class="kv-list">
+      <li>
+        <span class="kv-key">/writeups/</span>
+        <span class="kv-val">Resoluciones HTB, auditorías web y notas técnicas en Markdown.</span>
+        <a class="kv-status accent-led" href="/writeups/">[ OPEN ]</a>
+      </li>
+      <li>
+        <span class="kv-key">/labs/</span>
+        <span class="kv-val">Proyectos backend, sandboxes de red y estado de máquinas activas.</span>
+        <a class="kv-status accent-led" href="/labs/">[ OPEN ]</a>
+      </li>
+      <li>
+        <span class="kv-key">/ruta/</span>
+        <span class="kv-val">Certificaciones objetivo (eJPT, Security+, CPTS, BSCP) y CTFs.</span>
+        <a class="kv-status accent-led" href="/ruta/">[ OPEN ]</a>
+      </li>
+      <li>
+        <span class="kv-key">/terminal/</span>
+        <span class="kv-val">Consola interactiva con escaneo de nodos vía /api/nodes.json.</span>
+        <a class="kv-status accent-led" href="/terminal/">[ EXEC ]</a>
+      </li>
+    </ul>
+  </section>
+</BaseLayout>

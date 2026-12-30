@@ -1,0 +1,128 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+interface NodeItem {
+  id: string;
+  name: string;
+  category: string;
+  target: string;
+  stack: string;
+  status: 'ACTIVE' | 'PWNED' | 'LOCKED';
+  summary: string;
+  url: string;
+}
+
+interface NodesPayload {
+  station: string;
+  updated: string;
+  nodes: NodeItem[];
+}
+
+const nodesPath = path.join(process.cwd(), 'public', 'api', 'nodes.json');
+const rawNodes = fs.readFileSync(nodesPath, 'utf-8');
+const payload: NodesPayload = JSON.parse(rawNodes);
+const nodes = payload.nodes;
+
+const counts = {
+  total: nodes.length,
+  active: nodes.filter((n) => n.status === 'ACTIVE').length,
+  pwned: nodes.filter((n) => n.status === 'PWNED').length,
+  locked: nodes.filter((n) => n.status === 'LOCKED').length,
+};
+
+function badgeClass(status: NodeItem['status']) {
+  if (status === 'ACTIVE') return 'badge badge-active';
+  if (status === 'PWNED') return 'badge badge-pwned';
+  return 'badge badge-locked';
+}
+---
+
+<BaseLayout
+  title="Labs"
+  description="Proyectos, laboratorios controlados y nodos activos de hoxtxnDev."
+  activeNav="/labs/"
+>
+  <section class="page-intro">
+    <div class="page-kicker">
+      <span>STATION: {payload.station}</span>
+      <span>//</span>
+      <span>SYNC: /api/nodes.json</span>
+    </div>
+    <h1 class="page-title">Laboratorios &amp; Proyectos</h1>
+    <p class="page-desc">
+      Inventario de entornos de prueba, máquinas resueltas y herramientas backend sincronizado con el endpoint estático <code>/api/nodes.json</code>.
+    </p>
+  </section>
+
+  <section class="section-block">
+    <div class="section-head">
+      <h2>Nodos registrados</h2>
+      <span class="section-meta">
+        TOTAL: {counts.total} · ACTIVE: {counts.active} · PWNED: {counts.pwned} · LOCKED: {counts.locked}
+      </span>
+    </div>
+
+    <div class="filter-bar" role="group" aria-label="Filtrar labs por estado">
+      <button type="button" class="filter-btn is-active" data-status-filter="all">[ ALL ]</button>
+      <button type="button" class="filter-btn" data-status-filter="ACTIVE">[ ACTIVE ]</button>
+      <button type="button" class="filter-btn" data-status-filter="PWNED">[ PWNED ]</button>
+      <button type="button" class="filter-btn" data-status-filter="LOCKED">[ LOCKED ]</button>
+    </div>
+
+    <div class="lab-grid" id="labs-grid">
+      {
+        nodes.map((node) => {
+          const isExternal = node.url.startsWith('http');
+          return (
+            <article class="lab-card" data-status={node.status}>
+              <div class="lab-card-head">
+                <span class="lab-id">{node.id} // {node.category}</span>
+                <span class={badgeClass(node.status)}>[ {node.status} ]</span>
+              </div>
+
+              <h3 class="lab-name">{node.name}</h3>
+              <p class="lab-summary">{node.summary}</p>
+
+              <div class="lab-foot">
+                <span>{node.stack}</span>
+                {node.url !== '/labs/' ? (
+                  <a
+                    href={node.url}
+                    target={isExternal ? '_blank' : undefined}
+                    rel={isExternal ? 'noopener noreferrer' : undefined}
+                  >
+                    {isExternal ? 'repo ↗' : 'notas →'}
+                  </a>
+                ) : (
+                  <span>{node.target}</span>
+                )}
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+  </section>
+
+  <script is:inline>
+    (() => {
+      const buttons = document.querySelectorAll('[data-status-filter]');
+      const cards = document.querySelectorAll('#labs-grid .lab-card');
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-status-filter');
+          buttons.forEach((b) => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+
+          cards.forEach((card) => {
+            const status = card.getAttribute('data-status');
+            card.style.display = filter === 'all' || status === filter ? '' : 'none';
+          });
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

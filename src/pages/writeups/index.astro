@@ -1,0 +1,157 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+interface WriteupModule {
+  url: string;
+  frontmatter: {
+    title: string;
+    date: string;
+    category: 'writeup' | 'articulo' | 'lab';
+    target?: string;
+    tags?: string[];
+    excerpt: string;
+    readingTime?: string;
+  };
+}
+
+const modules = import.meta.glob<WriteupModule>('./*.md', { eager: true });
+
+const entries = Object.values(modules)
+  .sort((a, b) => (b.frontmatter.date || '').localeCompare(a.frontmatter.date || ''))
+  .map((entry) => ({
+    ...entry.frontmatter,
+    href: entry.url.endsWith('/') ? entry.url : `${entry.url}/`,
+  }));
+
+const categories: Array<{ id: string; label: string }> = [
+  { id: 'all', label: 'ALL' },
+  { id: 'writeup', label: 'WRITEUP' },
+  { id: 'articulo', label: 'ARTICULO' },
+  { id: 'lab', label: 'LAB' },
+];
+---
+
+<BaseLayout
+  title="Writeups"
+  description="Bitácora técnica, writeups de CTF/HTB, artículos de desarrollo backend y notas de laboratorio."
+  activeNav="/writeups/"
+>
+  <section class="page-intro">
+    <div class="page-kicker">
+      <span>INDEX // MARKDOWN</span>
+      <span>//</span>
+      <span>ENTRIES: {String(entries.length).padStart(2, '0')}</span>
+    </div>
+    <h1 class="page-title">Bitácora &amp; Writeups</h1>
+    <p class="page-desc">
+      Listado generado automáticamente a partir de archivos <code>.md</code> en <code>src/pages/writeups/</code>.
+      Usa el modo <code>[ CRT: CLEAN ]</code> en la cabecera si prefieres lectura prolongada sin filtro retro.
+    </p>
+  </section>
+
+  <section class="section-block">
+    <div class="section-head">
+      <h2>Entradas publicadas</h2>
+      <span class="section-meta" id="visible-count">
+        SHOWING: {entries.length} / {entries.length}
+      </span>
+    </div>
+
+    <div class="filter-bar" role="group" aria-label="Filtrar entradas por categoría">
+      {
+        categories.map((cat, idx) => (
+          <button
+            type="button"
+            class={`filter-btn ${idx === 0 ? 'is-active' : ''}`}
+            data-filter={cat.id}
+            aria-pressed={idx === 0 ? 'true' : 'false'}
+          >
+            [ {cat.label} ]
+          </button>
+        ))
+      }
+    </div>
+
+    <ul class="entry-list" id="writeups-list">
+      {
+        entries.map((post) => (
+          <li class="entry-card" data-category={post.category}>
+            <div class="entry-meta">
+              <span>{post.date}</span>
+              <span>//</span>
+              <span class="entry-cat">[{post.category}]</span>
+              {post.target && (
+                <>
+                  <span>//</span>
+                  <span>{post.target}</span>
+                </>
+              )}
+              {post.readingTime && (
+                <>
+                  <span>//</span>
+                  <span>{post.readingTime}</span>
+                </>
+              )}
+            </div>
+
+            <a class="entry-title" href={post.href}>
+              {post.title}
+            </a>
+
+            <p class="entry-excerpt">{post.excerpt}</p>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="empty-state" id="empty-filter-state" hidden>
+      No hay entradas registradas bajo la categoría seleccionada.
+    </div>
+  </section>
+
+  <script is:inline>
+    (() => {
+      const buttons = Array.from(document.querySelectorAll('[data-filter]'));
+      const items = Array.from(document.querySelectorAll('#writeups-list .entry-card'));
+      const countEl = document.getElementById('visible-count');
+      const emptyEl = document.getElementById('empty-filter-state');
+      const total = items.length;
+
+      function applyFilter(category) {
+        let visible = 0;
+
+        buttons.forEach((btn) => {
+          const active = btn.getAttribute('data-filter') === category;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+
+        items.forEach((item) => {
+          const match = category === 'all' || item.getAttribute('data-category') === category;
+          item.style.display = match ? '' : 'none';
+          if (match) visible += 1;
+        });
+
+        if (countEl) {
+          countEl.textContent = `SHOWING: ${visible} / ${total}`;
+        }
+        if (emptyEl) {
+          emptyEl.hidden = visible > 0;
+        }
+      }
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cat = btn.getAttribute('data-filter') || 'all';
+          applyFilter(cat);
+        });
+      });
+
+      const params = new URLSearchParams(window.location.search);
+      const initial = params.get('cat');
+      if (initial && buttons.some((b) => b.getAttribute('data-filter') === initial)) {
+        applyFilter(initial);
+      }
+    })();
+  </script>
+</BaseLayout>
